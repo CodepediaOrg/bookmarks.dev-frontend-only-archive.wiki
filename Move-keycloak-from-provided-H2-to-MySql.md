@@ -1,4 +1,7 @@
-Welcome to the bookmarks wiki!
+This page presents how to move the underlying database store of the Keycloak Server on the local development machine. The provided database is H2, and the target database is MySql.
+
+> The Keycloak version used here is 2.5.5.Final
+***
 
 ## Export realms
 
