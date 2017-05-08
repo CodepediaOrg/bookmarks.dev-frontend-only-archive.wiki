@@ -1,6 +1,6 @@
-This page presents how to move the underlying database store of the Keycloak Server on the local development machine. The provided database is H2, and the target database is MySql.
+This page presents how to move the underlying database store of the Keycloak Server. The provided database is H2, and the target database is MySql.
 
-> The Keycloak version used here is 2.5.5.Final
+> This guide provides instructions for Keycloak version 2.5.5.Final and local machine (for prod or others make sure you use `sudo` where needed
 ***
 
 ## Export realms
