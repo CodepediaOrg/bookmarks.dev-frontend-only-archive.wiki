@@ -73,6 +73,16 @@ $ diff /opt/keycloak/standalone/configuration/standalone.xml /opt/keycloak-2.5.5
 ```
 
 Initially just adjust the offset to **300**, as previously and then start the server.
-Looks all right. 
+Looks all right. Can login in the admin console, all clients properly configured etc.
+
+### Copy codingpedia login theme
+
+Copy the [codingpedia folder](https://github.com/Codingpedia/bookmarks-keycloak-themes/tree/master/src/main/resources/theme/codingpedia) to `KEYCLOAK_HOME/themes``
+
+## Update Keycloak adapters
+   
+Adjust the keycloak depedency version in package.json in the front-end and back-end projects.
+Do a `npm install` and test if everything is working as before...
+
 
 
