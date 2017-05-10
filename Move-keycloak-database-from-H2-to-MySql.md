@@ -30,10 +30,10 @@ mysql> GRANT ALL PRIVILEGES ON keycloak.* TO 'keycloak'@'%';
 Query OK, 0 rows affected (0.00 sec)
 ```
 
-After giving in your password you executed the following 
-* create **keycloak** database
-* create **keycloak** user with the password keycloak (please use a strong password for production)
-* grant all privileges to the **keycloak** on the **keycloak** database
+After giving in your password you have done the following 
+* created **keycloak** database
+* created **keycloak** user with the password keycloak (please use a strong password for production)
+* granted all privileges to the **keycloak** on the **keycloak** database
 ***
 
 ## Export realms
