@@ -4,18 +4,10 @@ This page presents what need to be done on Keycloak to use MySQL.
 
 ## Prepare Keycloak schema and user
 
-Connect to the MySQL shell as root, where you will be asked for the root password 
+Connect to the MySQL shell as root and create keycloak database and user: 
 
 ```
 $ mysql -uroot -p
-```
-
-Execute the following 
-* create **keycloak** database
-* create **keycloak** user with the password keycloak (please use a strong password for production)
-* grant all privileges to the **keycloak** on the **keycloak** database
-
-```
 Welcome to the MySQL monitor.  Commands end with ; or \g.
 Your MySQL connection id is 3
 Server version: 5.7.17 MySQL Community Server (GPL)
@@ -38,6 +30,10 @@ mysql> GRANT ALL PRIVILEGES ON keycloak.* TO 'keycloak'@'%';
 Query OK, 0 rows affected (0.00 sec)
 ```
 
+After giving in your password you executed the following 
+* create **keycloak** database
+* create **keycloak** user with the password keycloak (please use a strong password for production)
+* grant all privileges to the **keycloak** on the **keycloak** database
 ***
 
 ## Export realms
