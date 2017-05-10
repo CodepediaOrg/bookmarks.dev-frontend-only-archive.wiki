@@ -1,6 +1,43 @@
-This page presents how to move the underlying database store of the Keycloak Server. The provided database is H2, and the target database is MySql.
+By default Keycloak uses an embedded **H2** database. This should be sufficient for development on the local machine, but for production we will replace it with a MySQL standalone database. I will use [MySQL Community Edition](https://www.mysql.com/products/community/), which is the freely downloadable version of the world's most popular open source database. It is available under the GPL license and is supported by a huge and active community of open source developers.
 
-> This guide provides instructions for Keycloak version 2.5.5.Final and local machine (for prod or others make sure you use `sudo` where needed
+This page presents what need to be done on Keycloak to use MySQL. 
+
+## Prepare Keycloak schema and user
+
+Connect to the MySQL shell as root, where you will be asked for the root password 
+
+```
+$ mysql -uroot -p
+```
+
+Execute the following 
+* create **keycloak** database
+* create **keycloak** user with the password keycloak (please use a strong password for production)
+* grant all privileges to the **keycloak** on the **keycloak** database
+
+```
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 3
+Server version: 5.7.17 MySQL Community Server (GPL)
+
+Copyright (c) 2000, 2016, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE USER 'keycloak'@'%' IDENTIFIED BY 'keycloak';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE DATABASE keycloak;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> GRANT ALL PRIVILEGES ON keycloak.* TO 'keycloak'@'%';
+Query OK, 0 rows affected (0.00 sec)
+```
+
 ***
 
 ## Export realms
