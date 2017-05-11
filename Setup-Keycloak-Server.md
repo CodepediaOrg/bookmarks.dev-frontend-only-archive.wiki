@@ -80,3 +80,53 @@ Admin Console
       over the question mark `?` icon.  This will pop up tooltip text to describe the area of the console you are interested in.
       The image above shows the tooltip in action.
 
+## Create the codingpedia realm and a test user
+
+### Create the codingpedia realm
+
+To create a new realm, complete the following steps:
+
+1. Log in to the {{book.project.name}} Admin Console using the **admin** account you previously.
+
+Admin Console Link::
+  [http://localhost:8080/auth/admin/](http://localhost:8080/auth/admin/)
+
+2. In the top left corner dropdown menu that is titled `Master`, click *Add Realm*.  If you are logged in to the master realm this dropdown menu lists all the realms created. The Add Realm page opens. 
+
+Add Realm Menu
+
+
+You will be creating a brand new realm from scratch so
+type `codingpedia` for the realm name and click `Create`.
+
+Create Realm
+![Create realm](https://github.com/Codingpedia/bookmarks-api/blob/develop/resources/wiki/images/keycloak-setup/create-realm.png)
+
+After creating the realm the main Admin Console page opens. The current realm is now set to `codingpedia`. You can switch between managing the `master` realm and the realm you just created by clicking the top left corner dropdown menu.
+
+### Create the test user
+
+To create a new user in the `codingpedia` realm as well as a temporary password for that account, complete the following steps:
+
+1. In the left menu bar click *Users*. The user list page opens.
+
+![Users](https://github.com/Codingpedia/bookmarks-api/blob/develop/resources/wiki/images/keycloak-setup/users.png)
+
+2. On the right side of the empty user list, click *Add User*.
+
+Add User
+![Add User](https://github.com/Codingpedia/bookmarks-api/blob/develop/resources/wiki/images/keycloak-setup/add-user.png)
+
+3. The only required field is `Username`.  When you are finished, click *Save*.  The management page for your new user opens.
+
+4. The next step is to define a temporary password for your new user. Click the *Credentials* tab.
++
+
+Set Temporary Password
+![Credentials](https://github.com/Codingpedia/bookmarks-api/blob/develop/resources/wiki/images/keycloak-setup/credentials.png)
+
+5. Type a new password and confirm it. A red *Reset Password* button is displayed.
+6. Click *Reset Password* to reset the user password to the new one you specified.  
+
+> This password is temporary and the user will be required to change it after first login. You can make it permanent by flipping the *Temporary* switch from *On* to *Off* before clicking *Reset Password*.
+
