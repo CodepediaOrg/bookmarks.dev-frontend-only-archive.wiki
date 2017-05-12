@@ -130,3 +130,9 @@ Set Temporary Password
 
 > This password is temporary and the user will be required to change it after first login. You can make it permanent by flipping the *Temporary* switch from *On* to *Off* before clicking *Reset Password*.
 
+## Create bookmarks clients in the codingpedia realm
+
+We need to secure our front-end application ([bookmarks](https://github.com/Codingpedia/bookmarks)) and our REST back-end api([bookmarks-api](https://github.com/Codingpedia/bookmarks-api)).
+
+References:
+[Securing Microservices with Keycloak](http://www.codingpedia.org/keycloak/securing-microservices-with-keycloak/)
