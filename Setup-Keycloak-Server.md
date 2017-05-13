@@ -219,3 +219,8 @@ router.post('/:id/bookmarks', keycloak.protect(), function(req, res, next){
    ...
 }
 ```
+**Note** the following
+* the `Keycloak` class provides a central point for configuration and integration with your application;
+* the `keycloak` variable is configured with a scope of `openid`, and gets its configuration from an environment specific configuration object; (be default this will locate the file named 'keycloak.json' alongside the main executable of your application)
+* to install the keycloak middlware we call the `keycloak.middlware()` method
+* to enforce that an user must be authenticated before accessing a resource, we simply se a no-argument version of `keycloak.protect()`
