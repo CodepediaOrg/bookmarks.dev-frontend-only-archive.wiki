@@ -1,5 +1,5 @@
 ## Setup Keycloak
-This wiki pages guides you on how to prepare the Keycloak Server.
+This wiki page guides you on how to prepare the Keycloak and what comes with it, to SSO-enable our web application. We learn how to install the Keycloak Server, create realms and clients, and have a peek in the code needed for that.
 
 ## Installing and Booting
 This initial part walks you through booting up the server in standalone mode, setting up the initial admin user, and logging into the Keycloak admin console.
@@ -84,6 +84,10 @@ Admin Console
 
 ### Create the codingpedia realm
 
+Realm is the core concept in Keycloak. It secures and manages metadata for a set of users, applications and registered [OpenID Connect](http://openid.net/connect/) or [SAML](https://wiki.oasis-open.org/security/FrontPage) clients. 
+
+> Within #codingmarks project we are only working with OpenId Connect clients.
+
 To create a new realm, complete the following steps:
 
 1. Log in to the {{book.project.name}} Admin Console using the **admin** account you previously.
@@ -132,7 +136,86 @@ Set Temporary Password
 
 ## Create bookmarks clients in the codingpedia realm
 
-We need to secure our front-end application ([bookmarks](https://github.com/Codingpedia/bookmarks)) and our REST back-end api([bookmarks-api](https://github.com/Codingpedia/bookmarks-api)).
+The applications, that are "Keycloak secured" within a realm, thus Single Signed On enabled within this context, are categorised as **clients**. We need to define two clients:
+* our front-end web application ([bookmarks](https://github.com/Codingpedia/bookmarks))
+* our REST back-end api([bookmarks-api](https://github.com/Codingpedia/bookmarks-api))
 
-References:
-[Securing Microservices with Keycloak](http://www.codingpedia.org/keycloak/securing-microservices-with-keycloak/)
+### Front-end client
+Keycloak comes with a client-side [https://keycloak.gitbooks.io/documentation/securing_apps/topics/oidc/javascript-adapter.html](JavaScript Library) that can be used to secure HTML5/JavaScript applications. To use the JavaScript adapter we must first create a client for our web application in the Keycloak Administration Console. Make sure `public` is selected for `Access Type`.
+
+All right, so let's create the client. In the Keycloak Console Admin menu, select **Clients**:
+![Clients](https://github.com/Codingpedia/bookmarks-api/blob/develop/resources/wiki/images/keycloak-setup/clients.png)
+
+Then on the top right corner click the **Create** button and name our web application client **bookmarks**:
+![Add client](https://github.com/Codingpedia/bookmarks-api/blob/develop/resources/wiki/images/keycloak-setup/add-client.png)
+
+After clicking **Save** a more detailed view of the client opens up:
+![Bookmarks Client](https://github.com/Codingpedia/bookmarks-api/blob/develop/resources/wiki/images/keycloak-setup/bookmarks-client.png)
+
+You can see there are a couple of thins we filled, like:
+* **Client Protocol** - openid-connect
+* **Access Type** - has to be **public** for web application 
+* ** Valid Redirect URIs** - Valid URI pattern a browser can redirect to after a successful login or logout
+* **Web Origins** - allowed CORS origins; '*' means all origins are allowed
+
+#### How we use it
+Once the client is created we can click on the `Installation` tab select `Keycloak OIDC JSON` for `Format Option` then click `Download`. We could place the downloaded `keycloak.json` file to be hosted on web server at the same location as your HTML pages. But we take a different approach and pass a JavaScript object with the required configuration instead, taken from our [`environment.ts`](https://github.com/Codingpedia/bookmarks/blob/develop/src/environments/environment.ts) file:
+```
+export const environment = {
+  production: false,
+  API_URL: 'http://localhost:3000/api',
+  HOST: 'http://localhost:4200/',
+  keycloak:  {
+      'realm': 'codingpedia',
+      'url': 'http://localhost:8380/auth',
+      'clientId': 'bookmarks'
+    }
+}
+```
+
+For the Keycloak initialization we use the [`KeycloakService`](https://github.com/Codingpedia/bookmarks/blob/develop/src/app/core/keycloak/keycloak.service.ts), which is called when bootstrapping the application:
+```
+import { enableProdMode } from '@angular/core';
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+
+import { AppModule } from './app/app.module';
+import { environment } from './environments/environment';
+import {KeycloakService} from './app/core/keycloak/keycloak.service';
+
+if (environment.production) {
+  enableProdMode();
+}
+
+KeycloakService.initKeycloak()
+  .then(() => platformBrowserDynamic().bootstrapModule(AppModule))
+  .catch(e => window.location.reload());
+```
+
+### Back-end client
+To secure our back-end we need the [Node-js Adapter](https://keycloak.gitbooks.io/documentation/securing_apps/topics/oidc/nodejs-adapter.html) which is built on top of [https://github.com/senchalabs/connect](Connect) to protect server-side JavaScript apps. It integrates well with [https://expressjs.com/](Express.js), the framework we are using.
+
+To use Node.js adapter, first we must create a client for our back-end in the Keycloak Administration Console. We follow the same approach as for front-end client and define the **bookmarks-api** client. After the detailed view opens up, we make sure we set **Access Type** to **bearer-only**:
+![Bookmarsk-API client](https://github.com/Codingpedia/bookmarks-api/blob/develop/resources/wiki/images/keycloak-setup/bookmarks-api-client.png)
+
+> **Bearer only** clients are web services that never initiate a login 
+
+#### How we use it
+
+We need to have `keycloak-connect` in our [package.json](https://github.com/Codingpedia/bookmarks-api/blob/develop/package.json) file:
+```
+    "dependencies": {
+        "keycloak-connect": "3.1.0"
+    }
+```
+
+Our [[`users.js`](https://github.com/Codingpedia/bookmarks-api/blob/develop/routes/users.js) route is secured. Here is a code snippet what needs to be done there:
+```
+var Keycloak = require('keycloak-connect');
+//add keycloak middleware
+var keycloak = new Keycloak({ scope: 'openid' }, config.keycloak);
+router.use( keycloak.middleware() );
+.....
+router.post('/:id/bookmarks', keycloak.protect(), function(req, res, next){
+   ...
+}
+```
